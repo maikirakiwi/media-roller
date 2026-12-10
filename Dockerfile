@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine3.24 AS builder
+FROM golang:1.27.5-alpine3.25 AS builder
 
 RUN apk add --no-cache curl
 
@@ -13,7 +13,7 @@ RUN go mod download
 RUN go build -x -o media-roller ./src
 
 # yt-dlp needs python
-FROM python:3.15.2-alpine3.24
+FROM python:3.15.2-alpine3.25
 
 # This is where the downloaded files will be saved in the container.
 ENV MR_DOWNLOAD_DIR="/download"
@@ -41,8 +41,8 @@ RUN pip install curl_cffi --upgrade --pre
 RUN pip install -U yt-dlp-ejs
 
 # Get new releases here https://github.com/yt-dlp/yt-dlp/releases
-RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp -o /usr/local/bin/yt-dlp && \
-    echo "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256 /usr/local/bin/yt-dlp" | sha256sum -c - && \
+RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp -o /usr/local/bin/yt-dlp && \
+    echo "72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d /usr/local/bin/yt-dlp" | sha256sum -c - && \
     chmod a+rx /usr/local/bin/yt-dlp
 
 RUN yt-dlp --update --update-to nightly
